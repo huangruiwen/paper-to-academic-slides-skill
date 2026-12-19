@@ -1,0 +1,97 @@
+{
+  "_WARNING": "SYNTHETIC INTERFACE FIXTURE -- NOT a real paper and NOT an official case result. Demonstrates the deck-model shape only.",
+  "schema": "source-bound-academic-presentation/1.0",
+  "title": "Synthetic: A Method for Demo",
+  "paper_citation": "Synthetic Author et al., Synthetic Journal (demo fixture)",
+  "goal": {
+    "statement": "Make peers accept that the synthetic method is worth reading.",
+    "checkable": ["audience can restate the problem", "audience can name the decisive evidence"],
+    "conclusion_strength": "balanced"
+  },
+  "audience": {
+    "type": "peers",
+    "prior_knowledge": "familiar with the general area",
+    "concerns": ["is the gain real"],
+    "likely_questions": ["why 12%"],
+    "background_proportion": 0.2,
+    "term_explanation_scope": "moderate",
+    "evidence_depth": "standard"
+  },
+  "duration_minutes": 12,
+  "narrative_arc": ["title", "problem", "method", "results", "conclusion", "limitations"],
+  "constraints": {"max_slides": 8, "audience": "peers", "time_minutes": 12},
+  "qa_appendix": [
+    {"qid": "Q1", "kind": "data", "question": "Why 12%?",
+     "answer": "It is the reported gain in the source, not recomputed here.",
+     "evidence": {"quote": "improves by 12%", "locator": "Fig 3", "source": "synthetic_paper.txt"},
+     "backup_page": "s4"}
+  ],
+  "slides": [
+    {
+      "id": "s1", "role": "title", "title": "A Method for Demo",
+      "claim": "A synthetic example of a source-bound academic deck",
+      "paper_citation_evidence": {"quote": "Synthetic Author et al. introduce a method for demo",
+        "locator": "Title / Abstract", "source": "synthetic_paper.txt"},
+      "notes": {"transition": "Open with the paper identity, not the agenda.",
+        "emphasis": "Emphasize this is a demo fixture.", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s2", "role": "problem", "title": "The Problem",
+      "claim": "Prior approaches leave a gap in demo quality",
+      "evidence_id": "P1", "evidence_strength": "strong",
+      "claim_evidence": {"quote": "prior approaches leave a significant gap in demo quality",
+        "locator": "Introduction", "source": "synthetic_paper.txt"},
+      "claims": [{"eid": "P1a", "kind": "qualitative", "text": "Existing demos are hard to reproduce",
+        "evidence": {"quote": "existing demos are hard to reproduce", "locator": "Introduction", "source": "synthetic_paper.txt"}}],
+      "assets": [], "qa": [],
+      "notes": {"transition": "From the paper identity to why it was written.",
+        "emphasis": "The gap, not the background.", "backup": "See related work in the paper.", "limits": ""}
+    },
+    {
+      "id": "s3", "role": "method", "title": "The Method",
+      "claim": "The method binds each claim to a verbatim source",
+      "evidence_id": "M1", "evidence_strength": "strong",
+      "claim_evidence": {"quote": "each claim is bound to a verbatim source excerpt",
+        "locator": "Method §2", "source": "synthetic_paper.txt"},
+      "claims": [], "assets": [], "qa": [],
+      "notes": {"transition": "How the gap is addressed.", "emphasis": "Verbatim binding.",
+        "backup": "", "limits": ""}
+    },
+    {
+      "id": "s4", "role": "results", "title": "Results",
+      "claim": "The method improves demo quality by 12%",
+      "evidence_id": "R1", "evidence_strength": "strong",
+      "claim_evidence": {"quote": "the method improves demo quality by 12%",
+        "locator": "Fig 3", "source": "synthetic_paper.txt"},
+      "claims": [{"eid": "R1a", "kind": "quantitative", "label": "improvement",
+        "display": "12", "value": 12, "unit": "%",
+        "evidence": {"quote": "improves demo quality by 12%", "locator": "Fig 3", "source": "synthetic_paper.txt"}}],
+      "table": {"columns": ["metric", "value"], "rows": [
+        {"eid": "T1", "cells": ["improvement", "12%"],
+         "evidence": {"quote": "improvement 12%", "locator": "Table 1", "source": "synthetic_paper.txt"}}]},
+      "assets": [], "qa": [],
+      "notes": {"transition": "Now the decisive evidence.", "emphasis": "The 12% figure is from the source.",
+        "backup": "Fig 3 in the paper.", "limits": ""}
+    },
+    {
+      "id": "s5", "role": "conclusion", "title": "Conclusion",
+      "claim": "Source-bound decks are more reproducible",
+      "evidence_id": "C1", "evidence_strength": "moderate",
+      "claim_evidence": {"quote": "source-bound decks are more reproducible",
+        "locator": "Discussion", "source": "synthetic_paper.txt"},
+      "claims": [], "qa": [],
+      "notes": {"transition": "From results to takeaway.", "emphasis": "Reproducibility.",
+        "backup": "", "limits": ""}
+    },
+    {
+      "id": "s6", "role": "limitations", "title": "Limitations",
+      "claim": "The evaluation covers a single synthetic domain",
+      "evidence_id": "L1", "evidence_strength": "moderate",
+      "claim_evidence": {"quote": "evaluation covers a single synthetic domain",
+        "locator": "Limitations", "source": "synthetic_paper.txt"},
+      "claims": [], "qa": [],
+      "notes": {"transition": "Close with honest limits.", "emphasis": "Single domain.",
+        "backup": "", "limits": "Single synthetic domain; not generalizable."}
+    }
+  ]
+}

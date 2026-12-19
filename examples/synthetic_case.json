@@ -1,0 +1,20 @@
+{
+  "_WARNING": "SYNTHETIC INTERFACE FIXTURE -- NOT a real challenge case, NOT a real paper. For interface demonstration only.",
+  "case_id": "synthetic-demo-001",
+  "task": "Convert the attached paper into a 6-slide academic presentation for peers (12 minutes).",
+  "output_contract": {
+    "case_id": "string",
+    "presentation": "object: page-level deck model with claim and evidence per page",
+    "editable_deck": "string: path to editable PPTX",
+    "evidence_map": "string: path to page-level evidence map",
+    "status": "string: complete|partial|failed"
+  },
+  "constraints": {
+    "max_slides": 8,
+    "audience": "peers",
+    "time_minutes": 12
+  },
+  "materials": [
+    {"role": "paper", "path": "synthetic_paper.txt"}
+  ]
+}

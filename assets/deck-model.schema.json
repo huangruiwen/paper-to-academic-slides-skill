@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "source-bound-academic-presentation/1.0",
+  "description": "Audience- and duration-bound, evidence-bound page model for a paper-to-academic-presentation deck.",
+  "type": "object",
+  "required": ["schema", "title", "goal", "audience", "slides"],
+  "properties": {
+    "schema": {"const": "source-bound-academic-presentation/1.0"},
+    "title": {"type": "string"},
+    "paper_citation": {"type": "string"},
+    "paper_citation_evidence": {"$ref": "#/definitions/evidence"},
+    "goal": {
+      "type": "object",
+      "required": ["statement"],
+      "properties": {
+        "statement": {"type": "string"},
+        "checkable": {"type": "array", "items": {"type": "string"}},
+        "conclusion_strength": {"type": "string", "enum": ["conservative", "balanced", "forward"]}
+      }
+    },
+    "audience": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"type": "string", "enum": ["group_meeting", "thesis_defense", "review", "peers", "collaborators", "other"]},
+        "prior_knowledge": {"type": "string"},
+        "concerns": {"type": "array", "items": {"type": "string"}},
+        "likely_questions": {"type": "array", "items": {"type": "string"}},
+        "background_proportion": {"type": "number"},
+        "term_explanation_scope": {"type": "string", "enum": ["minimal", "moderate", "extensive"]},
+        "evidence_depth": {"type": "string", "enum": ["headline", "standard", "deep"]}
+      }
+    },
+    "narrative_arc": {"type": "array", "items": {"type": "string"}},
+    "duration_minutes": {"type": "number"},
+    "template_path": {"type": ["string", "null"]},
+    "constraints": {"type": "object"},
+    "qa_appendix": {"type": "array", "items": {"$ref": "#/definitions/qa_item"}},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "title", "claim"],
+        "properties": {
+          "id": {"type": "string"},
+          "role": {"type": "string"},
+          "template_layout": {"type": "string"},
+          "title": {"type": "string"},
+          "claim": {"type": "string"},
+          "evidence_id": {"type": "string"},
+          "evidence_strength": {"type": "string", "enum": ["strong", "moderate", "weak"]},
+          "claim_evidence": {"$ref": "#/definitions/evidence"},
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["eid", "text"],
+              "properties": {
+                "eid": {"type": "string"},
+                "kind": {"type": "string", "enum": ["qualitative", "quantitative", "schematic"]},
+                "text": {"type": "string"},
+                "label": {"type": "string"},
+                "value": {},
+                "display": {"type": "string"},
+                "unit": {"type": "string"},
+                "attribution": {"type": "string"},
+                "evidence_strength": {"type": "string", "enum": ["strong", "moderate", "weak"]},
+                "asset_refs": {"type": "array", "items": {"type": "string"}},
+                "evidence": {"$ref": "#/definitions/evidence"}
+              }
+            }
+          },
+          "table": {
+            "type": "object",
+            "properties": {
+              "columns": {"type": "array", "items": {"type": "string"}},
+              "rows": {"type": "array", "items": {"type": "object", "required": ["cells"],
+                "properties": {"eid": {"type": "string"}, "cells": {"type": "array", "items": {"type": "string"}},
+                  "evidence": {"$ref": "#/definitions/evidence"}}}}
+            }
+          },
+          "asset_refs": {"type": "array", "items": {"type": "string"}},
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind"],
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"type": "string", "enum": ["source_figure", "source_table", "schematic", "equation"]},
+                "source_pdf": {"type": "string"},
+                "page": {"type": "integer"},
+                "crop": {"type": "array", "items": {"type": "number"}},
+                "path": {"type": "string"},
+                "evidence": {"$ref": "#/definitions/evidence"}
+              }
+            }
+          },
+          "qa": {"type": "array", "items": {"$ref": "#/definitions/qa_item"}},
+          "notes": {
+            "type": "object",
+            "properties": {
+              "transition": {"type": "string"},
+              "emphasis": {"type": "string"},
+              "backup": {"type": "string"},
+              "limits": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "required": ["quote", "locator", "source"],
+      "properties": {
+        "quote": {"type": "string", "description": "verbatim source string"},
+        "locator": {"type": "string", "description": "section / figure / table / page"},
+        "source": {"type": "string", "description": "file name or citation"}
+      }
+    },
+    "qa_item": {
+      "type": "object",
+      "required": ["qid", "question", "answer"],
+      "properties": {
+        "qid": {"type": "string"},
+        "kind": {"type": "string", "enum": ["mechanism", "data", "control", "limitation", "impact", "other"]},
+        "question": {"type": "string"},
+        "answer": {"type": "string"},
+        "answer_points": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"$ref": "#/definitions/evidence"},
+        "backup_page": {"type": "string"}
+      }
+    }
+  }
+}

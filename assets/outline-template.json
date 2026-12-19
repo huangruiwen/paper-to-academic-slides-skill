@@ -1,0 +1,124 @@
+{
+  "schema": "source-bound-academic-presentation/1.0",
+  "title": "",
+  "paper_citation": "",
+  "goal": {
+    "statement": "",
+    "checkable": [],
+    "conclusion_strength": "balanced"
+  },
+  "audience": {
+    "type": "peers",
+    "prior_knowledge": "",
+    "concerns": [],
+    "likely_questions": [],
+    "background_proportion": 0.2,
+    "term_explanation_scope": "moderate",
+    "evidence_depth": "standard"
+  },
+  "duration_minutes": 12,
+  "narrative_arc": ["title", "problem", "method", "results", "conclusion", "limitations"],
+  "qa_appendix": [],
+  "constraints": {
+    "max_slides": 12,
+    "audience": "",
+    "time_minutes": 12
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "role": "title",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "paper_citation_evidence": {"quote": "", "locator": "", "source": ""},
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s2",
+      "role": "problem",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "evidence_id": "P1",
+      "evidence_strength": "strong",
+      "claim_evidence": {"quote": "", "locator": "", "source": ""},
+      "claims": [
+        {
+          "eid": "P1a",
+          "kind": "qualitative",
+          "text": "",
+          "evidence": {"quote": "", "locator": "", "source": ""}
+        }
+      ],
+      "assets": [],
+      "qa": [],
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s3",
+      "role": "method",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "evidence_id": "M1",
+      "evidence_strength": "strong",
+      "claim_evidence": {"quote": "", "locator": "", "source": ""},
+      "claims": [],
+      "assets": [],
+      "qa": [],
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s4",
+      "role": "results",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "evidence_id": "R1",
+      "evidence_strength": "strong",
+      "claim_evidence": {"quote": "", "locator": "", "source": ""},
+      "claims": [
+        {
+          "eid": "R1a",
+          "kind": "quantitative",
+          "label": "",
+          "display": "",
+          "value": 0,
+          "unit": "",
+          "evidence": {"quote": "", "locator": "", "source": ""}
+        }
+      ],
+      "table": {"columns": [], "rows": []},
+      "assets": [],
+      "qa": [],
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s5",
+      "role": "conclusion",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "evidence_id": "C1",
+      "evidence_strength": "moderate",
+      "claim_evidence": {"quote": "", "locator": "", "source": ""},
+      "claims": [],
+      "qa": [],
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    },
+    {
+      "id": "s6",
+      "role": "limitations",
+      "template_layout": "",
+      "title": "",
+      "claim": "",
+      "evidence_id": "L1",
+      "evidence_strength": "moderate",
+      "claim_evidence": {"quote": "", "locator": "", "source": ""},
+      "claims": [],
+      "qa": [],
+      "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}
+    }
+  ]
+}
